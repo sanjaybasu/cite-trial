@@ -15,6 +15,8 @@
 !retrospective_data/adjudication_rubric.md
 !retrospective_data/retrospective_plans_1341.jsonl
 !retrospective_data/retrospective_consensus_1341.csv
+!retrospective_data/retro_n50_crossvendor_gpt6_ratings.csv
+!retrospective_data/retro_n50_crossvendor_gpt6_summary.json
 !reported_numbers/CANONICAL_NUMBERS_v1.json
 !reported_numbers/CANONICAL_NUMBERS_v1.md
 !reported_numbers/trial_flag_level_aggregate.csv

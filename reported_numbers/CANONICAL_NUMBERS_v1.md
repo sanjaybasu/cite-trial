@@ -818,3 +818,35 @@
 | ref_cd_pct_arm2 | 42.0% |
 | ref_per_enc_arm3 | 0.57 |
 | ref_cd_pct_arm3 | 26.7% |
+| n50_rater_id | AI_GPT6 |
+| n50_def_agree | 35/50 (70.0%; 95% CI 55.4 to 82.1) |
+| n50_def_kappa | 0.348 (95% CI 0.080 to 0.598) |
+| n50_def_ac1 | 0.450 (95% CI 0.186 to 0.685) |
+| n50_cod_agree | 32/50 (64.0%; 95% CI 49.2 to 77.1) |
+| n50_cod_kappa | 0.095 (95% CI -0.168 to 0.361) |
+| n50_cod_ac1 | 0.415 (95% CI 0.129 to 0.659) |
+| n50_cite_comm_sens | 1/9 (11.1%; 95% CI 0.3 to 48.2) |
+| n50_cite_comm_spec | 37/41 (90.2%; 95% CI 76.9 to 97.3) |
+| n50_cite_comm_acc | 38/50 (76.0%; 95% CI 61.8 to 86.9) |
+| n50_cite_comm_ppv | 1/5 (20.0%; 95% CI 0.5 to 71.6) |
+| n50_cite_comm_npv | 37/45 (82.2%; 95% CI 67.9 to 92.0) |
+| n50_cite_comm_om_sens | 3/9 (33.3%; 95% CI 7.5 to 70.1) |
+| n50_cite_comm_om_spec | 31/41 (75.6%; 95% CI 59.7 to 87.6) |
+| n50_cite_comm_om_acc | 34/50 (68.0%; 95% CI 53.3 to 80.5) |
+| n50_cite_comm_om_ppv | 3/13 (23.1%; 95% CI 5.0 to 53.8) |
+| n50_cite_comm_om_npv | 31/37 (83.8%; 95% CI 68.0 to 93.8) |
+| n50_claude_n | 9 |
+| n50_claude_opus_def | 3 |
+| n50_claude_gpt6_def | 5 |
+| n50_claude_opus_cod | 0 |
+| n50_claude_gpt6_cod | 4 |
+| n50_gemini_n | 31 |
+| n50_gemini_opus_def | 24 |
+| n50_gemini_gpt6_def | 30 |
+| n50_gemini_opus_cod | 16 |
+| n50_gemini_gpt6_cod | 5 |
+| n50_gpt_n | 10 |
+| n50_gpt_opus_def | 3 |
+| n50_gpt_gpt6_def | 0 |
+| n50_gpt_opus_cod | 1 |
+| n50_gpt_gpt6_cod | 0 |

@@ -1,4 +1,4 @@
-"""Figures for the CITE evaluation study.
+"""Figures for the CITE npj Health Systems R1 revision.
 
 Every plotted value is read directly from revision_1/CANONICAL_NUMBERS_v1.json (and locked
 analysis_dataset_wave11_locked.csv for the exact Arm 3 flag-count histogram in Fig. 2b).
@@ -112,7 +112,7 @@ def fig1():
 
     tbox(ax, 0.5, 0.582,
          f"Attributed Medicaid members in 4 states (OH, VA, WA, IL): {C['consort_eligible_4states_n']:,} eligible members\n"
-         f"Completed multidisciplinary care-team encounters ({C['enroll_first']} to {C['enroll_last']}): {C['consort_trial_window_occurred_notes']:,} across {C['consort_trial_window_occurred_patients']:,} patients",
+         f"Completed multidisciplinary care-team encounters (16 July to 17 September 2026): {C['consort_trial_window_occurred_notes']:,} across {C['consort_trial_window_occurred_patients']:,} patients",
          fc="#ffffff", fs=6.3)
 
     # Vertical stem down to randomized box, with side arrow to exclusion box clearly separated
@@ -144,12 +144,15 @@ def fig1():
         arrow(ax, x, 0.258, x, 0.226)
         tbox(ax, x, 0.184, f"Analyzed (ITT): {n}\n{ev}\n30-day ADT linked: {lk}", fc="#ffffff", fs=6.0)
 
-    arrow(ax, 0.83, 0.142, 0.62, 0.106)
-    arrow(ax, 0.50, 0.142, 0.46, 0.106)
+    # Orthogonal collector bar from Arms 2 and 3 into bottom summary box
+    ax.plot([0.50, 0.50], [0.142, 0.124], color=INK2, lw=0.9)
+    ax.plot([0.83, 0.83], [0.142, 0.124], color=INK2, lw=0.9)
+    ax.plot([0.50, 0.83], [0.124, 0.124], color=INK2, lw=0.9)
+    arrow(ax, 0.665, 0.124, 0.665, 0.106)
     tbox(
         ax, 0.5, 0.052,
         f"Live co-primary outcomes (Arm 3, n = {C['cite_ran_n']} CITE runs; {C['live_arm3_n_evaluable']} evaluable) & post hoc Arm 2 + Arm 3 pooled AI drafts (n = {C['ph_pooled_ai_n_total']}; {C['ph_pooled_ai_n_evaluable']} evaluable)\n"
-        f"Flag validity: {_short(C['flag_valid'])} | Alert burden: median {C['cite_flags_median']} flags/encounter (mean {C['cite_flags_mean']}, max {C['cite_flags_max']}; ceiling <= {C['alert_ceiling']} met) | Signed-note action: {C['valid_flags_acted']}/9 valid flags\n"
+        f"Flag validity: {_short(C['flag_valid'])} | Alert burden: median {C['cite_flags_median']} flags/encounter (mean {C['cite_flags_mean']}, max {C['cite_flags_max']}; ceiling ≤ {C['alert_ceiling']} met) | Signed-note action: {C['valid_flags_acted']}/9 valid flags\n"
         f"Live Arm 3 rule-checkable sensitivity: not estimable (0/0); specificity {_short(C['cp1_esc_pre_spec'])} & {_short(C['cp1_any_pre_spec'])}; PPV {C['cp1_any_pre_ppv']}; NPV 100.0%\n"
         f"Post hoc pooled AI drafts (1 live error in Arm 2): sensitivity {_short(C['ph_pooled_ai_eval_comm_om_sens'])}; specificity {_short(C['ph_pooled_ai_eval_comm_spec'])} & {_short(C['ph_pooled_ai_eval_comm_om_spec'])}; accuracy {_short(C['ph_pooled_ai_eval_comm_acc'])} & {_short(C['ph_pooled_ai_eval_comm_om_acc'])}",
         fc="#e8f0fb", fs=5.9,
