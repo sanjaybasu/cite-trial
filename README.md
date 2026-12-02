@@ -2,6 +2,8 @@
 
 Code and non-patient retrospective materials for *"Retrospective testing and early-stage randomized feasibility evaluation of guardrails and a verifier for AI care plans"* (Under review, 2026; ClinicalTrials.gov NCT07718893; analysis plan posted at https://osf.io/vb5f3 on 13 July 2026, before first enrollment).
 
+**Archival DOI (Zenodo v1.1.0):** https://doi.org/10.5281/zenodo.24762743 (all versions: https://doi.org/10.5281/zenodo.24762742)
+
 This repository contains **no patient-level data, clinical notes, patient identifiers, or randomization keys**. Live trial individual participant data derive from Medicaid records and cannot be shared publicly under federal and state privacy restrictions; aggregate trial results are submitted to ClinicalTrials.gov (NCT07718893).
 
 ## Contents
