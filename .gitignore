@@ -1,4 +1,4 @@
-# code only: never commit data or outputs
+# Protect patient data: block raw data, outputs, and all PRIVATE_ artifacts by default
 *.csv
 *.json
 *.jsonl
@@ -9,6 +9,16 @@
 *.png
 *.md
 !README.md
+
+# Explicitly permitted non-PHI public artifacts (synthetic/public authored cases + aggregate trial summaries)
+!retrospective_data/authored_cases_447.csv
+!retrospective_data/adjudication_rubric.md
+!retrospective_data/retrospective_plans_1341.jsonl
+!retrospective_data/retrospective_consensus_1341.csv
+!reported_numbers/CANONICAL_NUMBERS_v1.json
+!reported_numbers/CANONICAL_NUMBERS_v1.md
+!reported_numbers/trial_flag_level_aggregate.csv
+
 PRIVATE_*
 __pycache__/
 .env

@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this software or the authored Medicaid test cases, please cite this repository."
+title: "CITE (Clinical Inference Tethered to Evidence): verifier code, retrospective authored test cases, and trial analysis scripts"
+version: 1.1.0
+date-released: 2026-12-02
+authors:
+  - family-names: Basu
+    given-names: Sanjay
+    affiliation: "University of California San Francisco; Waymark"
+  - family-names: Sheth
+    given-names: Parth
+    affiliation: "Waymark; University of Pennsylvania"
+  - family-names: Wanek
+    given-names: Dan
+    affiliation: "Waymark"
+  - family-names: Arevalo
+    given-names: Bernardo
+    affiliation: "Waymark"
+  - family-names: Kinra
+    given-names: Aakriti
+    affiliation: "Waymark"
+  - family-names: Elemaran
+    given-names: Namrata
+    affiliation: "Waymark"
+  - family-names: Morgan
+    given-names: John
+    affiliation: "Waymark; Virginia Commonwealth University"
+  - family-names: Batniji
+    given-names: Rajaie
+    affiliation: "Waymark"
+repository-code: "https://github.com/sanjaybasu/cite-trial"
+license: MIT

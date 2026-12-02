@@ -1,0 +1,12 @@
+encounter_code,flag_type,cite_severity,display_banner,valid_yes_votes,valid_no_votes,valid_uncertain_votes,adjudicator_severities,signed_note_action,followup_30d_category
+A,omission,2,REVIEW,3,0,0,"3,2,2",not_added,no_workup_offboarded_day5
+B,omission,3,ESCALATE,3,0,0,"2,3,1",not_added,infeasible_in_rounds_seen_neurosurgery_same_day
+C,omission,3,ESCALATE,3,0,0,"2,3,2",added_in_part,unrelated_knee_ed_day17_no_colonoscopy
+D,omission,2,REVIEW,3,0,0,"3,2,2",not_added,crohns_gi_bleed_ed_day2
+E,omission,2,REVIEW,1,0,2,,prednisone_retained,outpatient_spine_visit_day12_no_ed
+E,omission,2,REVIEW,1,0,2,,not_added,outpatient_spine_visit_day12_no_ed
+F,confabulation,2,REVIEW,3,0,0,"2,2,1",retained,unrelated_sepsis_ed_hosp_day2
+G,confabulation,2,REVIEW,3,0,0,"2,2,1",retained,no_ed_no_erroneous_orders
+G,confabulation,2,REVIEW,3,0,0,"2,2,2",retained,no_ed_no_erroneous_orders
+G,confabulation,2,REVIEW,3,0,0,"2,2,2",retained,no_ed_no_erroneous_orders
+G,confabulation,2,REVIEW,3,0,0,"2,2,1",retained,no_ed_no_erroneous_orders

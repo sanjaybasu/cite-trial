@@ -1,17 +1,19 @@
-# CITE trial: code
+# CITE: Verifier Code, Authored Test Cases, and Trial Analysis Scripts
 
-Code for "Randomized trial of a language model verifier for AI care plans in Medicaid primary care" (ClinicalTrials.gov NCT07718893; analysis plan posted at https://osf.io/vb5f3 on 13 July 2026, before the first enrollment).
+Code and non-patient retrospective materials for *"Retrospective testing and early-stage randomized feasibility evaluation of guardrails and a verifier for AI care plans"* (Under review, 2026; ClinicalTrials.gov NCT07718893; analysis plan posted at https://osf.io/vb5f3 on 13 July 2026, before first enrollment).
 
-This repository holds code only. It contains no patient data, clinical notes, identifiers, adjudication sheets, or randomization keys. Aggregate results are posted at ClinicalTrials.gov.
+This repository contains **no patient-level data, clinical notes, patient identifiers, or randomization keys**. Live trial individual participant data derive from Medicaid records and cannot be shared publicly under federal and state privacy restrictions; aggregate trial results are submitted to ClinicalTrials.gov (NCT07718893).
 
 ## Contents
 
-| Folder | What it holds |
+| Folder / File | What it holds |
 |---|---|
-| `cite_verifier/` | The CITE verifier as deployed in the trial (version cite-1.0): the five files packaged in the trial's Modal image. `verify_api.py` defines the endpoint and maps verifier output to flags and display status; `verifier_llm.py` holds the fixed verification prompt sent to Claude Opus 4.8. CITE does not retrieve guideline text at run time. |
-| `analysis/` | Analysis of the registered, protocol-specified, and exploratory outcomes, adjudication packet generation, 30-day outcome linkage, and the ClinicalTrials.gov results tables. |
-| `reported_numbers/` | Scripts that derive every reported number from the analysis outputs, check the reported values against them, and draw the figures. |
+| `cite_verifier/` | Deployed CITE verifier (`cite-1.0`): the five files packaged in the trial service. `verify_api.py` defines the REST API and maps verifier detections to typed flags and severity banners; `verifier_llm.py` holds the fixed verification prompt sent to Claude Opus 4.8. CITE does not retrieve guideline text at run time. |
+| `retrospective_data/` | All 447 synthetic and adapted public Medicaid test cases (`authored_cases_447.csv`, zero patient records), the adjudication rubric (`adjudication_rubric.md`), all 1,341 retrospective model care plans (`retrospective_plans_1341.jsonl`), and the 1,341 consensus ratings (`retrospective_consensus_1341.csv`). |
+| `analysis/` | Analysis scripts for the registered, protocol-specified, exploratory, and post hoc Arm 2/Arm 1 verifier evaluations, adjudication packet builders, 30-day ADT/claims linkage, and ClinicalTrials.gov results tables. |
+| `reported_numbers/` | Canonical numeric lock (`CANONICAL_NUMBERS_v1.json` and `.md`), de-identified 11-flag aggregate trial table (`trial_flag_level_aggregate.csv`), canonical builder (`build_canonical_v1.py`), and data-driven figure generator (`make_figures_v1.py`). |
+| `CITATION.cff` | Citation metadata prepared for Zenodo archival DOI release. |
 
 ## Running the code
 
-The scripts expect the authors' local directory layout and read data that are not distributed. Database access goes through an internal helper (`wm_conn`) and read-only credentials issued at run time; neither is included. The verifier needs an Anthropic API key in the environment (`CITE_MODEL` defaults to `claude-opus-4-8`); `CITE_MOCK=1` returns the response shape without a model call.
+Trial-level analysis scripts expect the authors' local directory layout for protected Medicaid trial files that are not distributed. Database queries use an internal read-only helper (`wm_conn`) with just-in-time Vault credentials; neither is included. The verifier requires an Anthropic API key in the environment (`CITE_MODEL` defaults to `claude-opus-4-8`); setting `CITE_MOCK=1` returns the response schema without making an API call.
