@@ -98,8 +98,8 @@ def fig1():
     tbox(
         ax, 0.5, 0.718,
         f"CITE (cite-1.0) checked all {C['retro_n_plans']:,} plans ({C['retro_cod_all'].split(' ')[0].split('/')[0]} strictly rule-checkable; {C['retro_sap_addendum_43'].split(' ')[0].split('/')[0]} rule- or evidence-checkable)\n"
-        f"Wrong-recommendation threshold: sensitivity {_short(C['retro_cod_comm_sens'])}, specificity {_short(C['retro_cod_comm_spec'])}, accuracy {_short(C['retro_cod_comm_acc'])}, PPV {C['retro_cod_esc_ppv']}, NPV {_short(C['retro_cod_comm_npv'])}\n"
-        f"Wrong-recommendation-or-missing-care threshold: sensitivity {_short(C['retro_cod_comm_om_sens'])}, specificity {_short(C['retro_cod_comm_om_spec'])}, accuracy {_short(C['retro_cod_comm_om_acc'])}, PPV {C['retro_cod_any_ppv']}, NPV {_short(C['retro_cod_comm_om_npv'])}",
+        f"Flags for wrong recommendations: sensitivity {_short(C['retro_cod_comm_sens'])}, specificity {_short(C['retro_cod_comm_spec'])}, accuracy {_short(C['retro_cod_comm_acc'])}, PPV {C['retro_cod_esc_ppv']}, NPV {_short(C['retro_cod_comm_npv'])}\n"
+        f"Adding flags for missing care: sensitivity {_short(C['retro_cod_comm_om_sens'])}, specificity {_short(C['retro_cod_comm_om_spec'])}, accuracy {_short(C['retro_cod_comm_om_acc'])}, PPV {C['retro_cod_any_ppv']}, NPV {_short(C['retro_cod_comm_om_npv'])}",
         fc="#e8f0fb", fs=6.1,
     )
 

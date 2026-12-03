@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software or the authored Medicaid test cases, please cite this repository."
 title: "CITE (Clinical Inference Tethered to Evidence): verifier code, retrospective authored test cases, and trial analysis scripts"
-version: 1.1.1
+version: 1.1.2
 date-released: 2026-12-02
 authors:
   - family-names: Basu
@@ -29,5 +29,5 @@ authors:
     given-names: Rajaie
     affiliation: "Waymark"
 repository-code: "https://github.com/sanjaybasu/cite-trial"
-doi: "10.5281/zenodo.24763865"
+doi: "10.5281/zenodo.24766864"
 license: MIT

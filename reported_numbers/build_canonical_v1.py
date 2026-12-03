@@ -48,7 +48,7 @@ def main():
     db = J("revision1_db_aggregates.json")
     ph = J("posthoc_cite_arm2_arm1.json")
     r1 = J("revision1_analyses.json")
-    n50 = J("retro_n50_crossvendor_gpt6.json")
+    n50 = J("retro_n50_human_validation.json")
     anch = json.load(open("/Users/sanjaybasu/waymark-local/notebooks/anchor/rct_analysis/results/canonical.json"))
 
     # --- 1. Prior ANCHOR v1 trial (NCT07597499) ---
@@ -227,27 +227,34 @@ def main():
         C[f"ref_per_enc_{s}"] = f"{rv['referrals_per_encounter']:.2f}"
         C[f"ref_cd_pct_{s}"] = f"{rv['cannot_determine_pct']:.1f}%"
 
-    # --- 12. Blinded n=50 cross-vendor (AI_GPT6) sensitivity audit ---
+    # --- 12. Blinded n=50 independent human physician validation ---
     C["n50_rater_id"] = n50["rater_id"]
-    for nm, blk in (("def", n50["agreement_any_deficient_gpt6_vs_opus"]),
-                    ("cod", n50["agreement_checkable_error_gpt6_vs_opus"])):
+    for nm, blk in (("def", n50["agreement_any_deficient_human_vs_opus"]),
+                    ("cod", n50["agreement_checkable_error_human_vs_opus"])):
         C[f"n50_{nm}_agree"] = fmt_cp(blk["exact_agreement"])
         C[f"n50_{nm}_kappa"] = f"{blk['cohen_kappa']:.3f} (95% CI {blk['cohen_kappa_ci'][0]:.3f} to {blk['cohen_kappa_ci'][1]:.3f})"
         C[f"n50_{nm}_ac1"] = f"{blk['gwet_ac1']:.3f} (95% CI {blk['gwet_ac1_ci'][0]:.3f} to {blk['gwet_ac1_ci'][1]:.3f})"
-    for op, ok in (("commission_only", "comm"), ("commission_or_omission", "comm_om")):
-        m = n50["cite_vs_gpt6_checkable_all50"][op]
-        C[f"n50_cite_{ok}_sens"] = fmt_cp(m["sensitivity"])
-        C[f"n50_cite_{ok}_spec"] = fmt_cp(m["specificity"])
-        C[f"n50_cite_{ok}_acc"] = fmt_cp(m["accuracy"])
-        C[f"n50_cite_{ok}_ppv"] = fmt_cp(m["ppv"])
-        C[f"n50_cite_{ok}_npv"] = fmt_cp(m["npv"])
+        C[f"n50_{nm}_human_pos"] = blk["human_pos"]
+        C[f"n50_{nm}_opus_pos"] = blk["opus_pos"]
+    for grp, gkey in (("cite_vs_human_checkable_all50", "all50"),
+                      ("cite_vs_human_checkable_excl_claude41", "nc41"),
+                      ("cite_vs_human_deficient_all50", "def50")):
+        for op, ok in (("commission_only", "comm"), ("commission_or_omission", "comm_om")):
+            m = n50[grp][op]
+            C[f"n50_{gkey}_{ok}_sens"] = fmt_cp(m["sensitivity"])
+            C[f"n50_{gkey}_{ok}_spec"] = fmt_cp(m["specificity"])
+            C[f"n50_{gkey}_{ok}_acc"] = fmt_cp(m["accuracy"])
+            C[f"n50_{gkey}_{ok}_ppv"] = fmt_cp(m["ppv"])
+            C[f"n50_{gkey}_{ok}_npv"] = fmt_cp(m["npv"])
+    C["n50_hadq_comm_spec"] = fmt_cp(n50["cite_false_flags_on_human_adequate_26"]["commission_only_spec"])
+    C["n50_hadq_comm_om_spec"] = fmt_cp(n50["cite_false_flags_on_human_adequate_26"]["commission_or_omission_spec"])
     for mod, mk in (("claude-opus-4-8", "claude"), ("gemini-3.1-pro-preview", "gemini"), ("gpt-5.6", "gpt")):
         bm = n50["by_generating_model"][mod]
         C[f"n50_{mk}_n"] = bm["n"]
         C[f"n50_{mk}_opus_def"] = bm["opus_deficient"]
-        C[f"n50_{mk}_gpt6_def"] = bm["gpt6_deficient"]
+        C[f"n50_{mk}_human_def"] = bm["human_deficient"]
         C[f"n50_{mk}_opus_cod"] = bm["opus_checkable"]
-        C[f"n50_{mk}_gpt6_cod"] = bm["gpt6_checkable"]
+        C[f"n50_{mk}_human_cod"] = bm["human_checkable"]
 
     out_json = os.path.join(HERE, "CANONICAL_NUMBERS_v1.json")
     out_md = os.path.join(HERE, "CANONICAL_NUMBERS_v1.md")

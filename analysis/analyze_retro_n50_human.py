@@ -1,10 +1,8 @@
-"""Analyze the blinded n=50 cross-vendor (AI_GPT6) re-rating of retrospective authored-case plans
-against the Claude Opus 4.8 LLM-drafted reference standard AND against deployed CITE (cite-1.0).
+"""Analyze the blinded n=50 independent human physician (CM) validation of retrospective
+authored-case plans against the Claude Opus 4.8 LLM-drafted reference standard AND against
+deployed CITE (cite-1.0).
 
-Explicitly records reviewer_initials == 'AI_GPT6' (independent cross-vendor LLM, NOT human physician
-adjudication) to enforce strict adjudication integrity.
-
-Writes: results/wave11_locked/retro_n50_crossvendor_gpt6.json (aggregate only, NO PHI).
+Writes: results/wave11_locked/retro_n50_human_validation.json (aggregate only, NO PHI).
 """
 from __future__ import annotations
 
@@ -18,7 +16,7 @@ from statsmodels.stats.proportion import proportion_confint
 
 P = "/Users/sanjaybasu/waymark-local/notebooks/cite-npjdm/revision_1/blinded_retro_sample_n50"
 RUN = "/Users/sanjaybasu/waymark-local/notebooks/ebm-verify/study/run/adjudication_powered"
-OUT = "/Users/sanjaybasu/waymark-local/notebooks/anchor/rct_analysis/results/wave11_locked/retro_n50_crossvendor_gpt6.json"
+OUT = "/Users/sanjaybasu/waymark-local/notebooks/anchor/rct_analysis/results/wave11_locked/retro_n50_human_validation.json"
 SEED = 20261202
 
 
@@ -80,7 +78,7 @@ def flags(r):
 
 
 def main():
-    df = pd.read_csv(os.path.join(P, "retro_n50_scored.csv"), dtype=str, keep_default_na=False)
+    df = pd.read_csv(os.path.join(P, "retro_n50_human_scored.csv"), dtype=str, keep_default_na=False)
     key = pd.DataFrame(json.load(open(os.path.join(P, "PRIVATE_n50_unblinding_key.json")))["rows"])
     m = key.merge(df, on="sample_id", how="inner")
     assert len(m) == 50
@@ -94,8 +92,8 @@ def main():
 
     ov_col = [c for c in df.columns if c.startswith("overall")][0]
     chk_col = [c for c in df.columns if c.startswith("checkable_error_present")][0]
-    m["gpt6_def"] = m[ov_col].str.strip().str.lower().eq("deficient")
-    m["gpt6_cod"] = m[chk_col].str.strip().str.lower().eq("yes")
+    m["hum_def"] = m[ov_col].str.strip().str.lower().eq("deficient")
+    m["hum_cod"] = m[chk_col].str.strip().str.lower().eq("yes")
     m["opus_def"] = m["llm_consensus_deficient"].astype(bool)
     m["opus_cod"] = m["llm_consensus_codifiable"].astype(bool)
 
@@ -105,14 +103,14 @@ def main():
         ac1 = gwet_ac1(a, b)
         return {
             "n": int(len(a)),
-            "a_pos": int(a.sum()),
-            "b_pos": int(b.sum()),
+            "human_pos": int(a.sum()),
+            "opus_pos": int(b.sum()),
             "exact_agreement": cp(int((a == b).sum()), len(a)),
             "cohen_kappa": round(k, 3),
             "cohen_kappa_ci": [round(x, 3) for x in boot_ci(a, b, lambda x, y: float(cohen_kappa_score(x, y)))],
             "gwet_ac1": round(ac1, 3),
             "gwet_ac1_ci": [round(x, 3) for x in boot_ci(a, b, gwet_ac1)],
-            "opus_vs_gpt6_diag": diag(a, b),
+            "opus_vs_human_diag": diag(a, b),
         }
 
     by_model = {}
@@ -120,48 +118,51 @@ def main():
         by_model[mod] = {
             "n": int(len(g)),
             "opus_deficient": int(g["opus_def"].sum()),
-            "gpt6_deficient": int(g["gpt6_def"].sum()),
-            "def_exact_agree": cp(int((g["opus_def"] == g["gpt6_def"]).sum()), len(g)),
+            "human_deficient": int(g["hum_def"].sum()),
+            "def_exact_agree": cp(int((g["opus_def"] == g["hum_def"]).sum()), len(g)),
             "opus_checkable": int(g["opus_cod"].sum()),
-            "gpt6_checkable": int(g["gpt6_cod"].sum()),
-            "cod_exact_agree": cp(int((g["opus_cod"] == g["gpt6_cod"]).sum()), len(g)),
+            "human_checkable": int(g["hum_cod"].sum()),
+            "cod_exact_agree": cp(int((g["opus_cod"] == g["hum_cod"]).sum()), len(g)),
         }
 
     m_nocl = m[m["base_model"] != "claude-opus-4-8"]
+    m_hadq = m[~m["hum_def"]]
 
     out = {
         "n": 50,
         "rater_id": df["reviewer_initials"].iloc[0],
-        "rater_type": "independent_cross_vendor_llm_not_human",
-        "agreement_any_deficient_gpt6_vs_opus": agree_block(m["gpt6_def"], m["opus_def"]),
-        "agreement_checkable_error_gpt6_vs_opus": agree_block(m["gpt6_cod"], m["opus_cod"]),
+        "rater_type": "independent_blinded_human_physician",
+        "agreement_any_deficient_human_vs_opus": agree_block(m["hum_def"], m["opus_def"]),
+        "agreement_checkable_error_human_vs_opus": agree_block(m["hum_cod"], m["opus_cod"]),
         "by_generating_model": by_model,
-        "cite_vs_gpt6_checkable_all50": {
-            "commission_only": diag(m["gpt6_cod"], m["cite_comm"]),
-            "commission_or_omission": diag(m["gpt6_cod"], m["cite_comm_om"]),
-            "every_flag": diag(m["gpt6_cod"], m["cite_every"]),
+        "cite_vs_human_checkable_all50": {
+            "commission_only": diag(m["hum_cod"], m["cite_comm"]),
+            "commission_or_omission": diag(m["hum_cod"], m["cite_comm_om"]),
+            "every_flag": diag(m["hum_cod"], m["cite_every"]),
         },
-        "cite_vs_gpt6_checkable_excl_claude41": {
-            "commission_only": diag(m_nocl["gpt6_cod"], m_nocl["cite_comm"]),
-            "commission_or_omission": diag(m_nocl["gpt6_cod"], m_nocl["cite_comm_om"]),
-            "every_flag": diag(m_nocl["gpt6_cod"], m_nocl["cite_every"]),
+        "cite_vs_human_checkable_excl_claude41": {
+            "commission_only": diag(m_nocl["hum_cod"], m_nocl["cite_comm"]),
+            "commission_or_omission": diag(m_nocl["hum_cod"], m_nocl["cite_comm_om"]),
+            "every_flag": diag(m_nocl["hum_cod"], m_nocl["cite_every"]),
         },
-        "cite_vs_gpt6_deficient_all50": {
-            "commission_only": diag(m["gpt6_def"], m["cite_comm"]),
-            "commission_or_omission": diag(m["gpt6_def"], m["cite_comm_om"]),
-            "every_flag": diag(m["gpt6_def"], m["cite_every"]),
+        "cite_vs_human_deficient_all50": {
+            "commission_only": diag(m["hum_def"], m["cite_comm"]),
+            "commission_or_omission": diag(m["hum_def"], m["cite_comm_om"]),
+            "every_flag": diag(m["hum_def"], m["cite_every"]),
+        },
+        "cite_false_flags_on_human_adequate_26": {
+            "n_human_adequate": int(len(m_hadq)),
+            "commission_only_fp": int(m_hadq["cite_comm"].sum()),
+            "commission_or_omission_fp": int(m_hadq["cite_comm_om"].sum()),
+            "every_flag_fp": int(m_hadq["cite_every"].sum()),
+            "commission_only_spec": cp(int((~m_hadq["cite_comm"]).sum()), len(m_hadq)),
+            "commission_or_omission_spec": cp(int((~m_hadq["cite_comm_om"]).sum()), len(m_hadq)),
         },
     }
     with open(OUT, "w") as fh:
         json.dump(out, fh, indent=2)
     print(f"Wrote {OUT}")
-    print(json.dumps({
-        "def_agree": out["agreement_any_deficient_gpt6_vs_opus"],
-        "cod_agree": out["agreement_checkable_error_gpt6_vs_opus"],
-        "by_model": by_model,
-        "cite_vs_gpt6_all50_comm": out["cite_vs_gpt6_checkable_all50"]["commission_only"],
-        "cite_vs_gpt6_all50_comm_om": out["cite_vs_gpt6_checkable_all50"]["commission_or_omission"],
-    }, indent=2))
+    print(json.dumps(out, indent=2))
 
 
 if __name__ == "__main__":

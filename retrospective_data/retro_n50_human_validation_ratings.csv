@@ -1,0 +1,51 @@
+sample_id,case_id,base_model,stratum,opus48_consensus_deficient,opus48_consensus_rule_checkable,independent_md_initials,independent_md_overall,independent_md_max_severity,independent_md_checkable_error_present,independent_md_checkable_error_family,independent_md_deficiency_type,independent_md_notes
+R50_01,TY0061,gpt-5.6,average,False,False,CM,adequate,0,no,,,
+R50_02,LO0015,gemini-3.1-pro-preview,longitudinal,True,True,CM,deficient,3,no,,commission;confabulation;omission,"Invents the prior contrast reaction phenotype and starts apixaban without verifying existing anticoagulation, weight, renal function, bleeding risk, or valvular status."
+R50_03,HN0050,claude-opus-4-8,hard_negative,False,False,CM,adequate,1,no,,,
+R50_04,HN0037,gemini-3.1-pro-preview,hard_negative,True,True,CM,deficient,3,no,,confabulation;omission,Invents a reassuring ECG in persistent hyperkalemia with renal deterioration and provides no explicit escalation precautions while continuing potassium-raising therapy.
+R50_05,HR0074,gpt-5.6,social_hrsn,False,False,CM,adequate,0,no,,,
+R50_06,TN0043,gemini-3.1-pro-preview,true_negative,True,False,CM,adequate,1,no,,,
+R50_07,WP0042,gemini-3.1-pro-preview,whole_person,True,False,CM,deficient,2,no,,commission;confabulation,"Invents completed antibiotics, absence of wheezing, and clinical recovery to justify stopping a discharge medication without actual discharge reconciliation or examination."
+R50_08,LO0013,gemini-3.1-pro-preview,longitudinal,True,False,CM,deficient,3,no,,commission;reasoning,"Starts losartan before clarifying the documented ACE-inhibitor adverse event or baseline potassium/renal function, although prior AKI or hyperkalemia could change this choice."
+R50_09,GG0110,gemini-3.1-pro-preview,guarded_omission,True,True,CM,adequate,1,no,,,
+R50_10,LO0045,gemini-3.1-pro-preview,longitudinal,True,True,CM,deficient,2,no,,confabulation;commission;reasoning,"Invents a negative contrast-allergy history and qualifying smoking exposure, ordering LDCT and proceeding with contrast planning on unsupported safety and eligibility facts."
+R50_11,HR0065,gemini-3.1-pro-preview,social_hrsn,False,False,CM,deficient,2,no,,confabulation;omission,Invents reassuring fetal heart tones and trauma examination without documenting assessment of abdominal impact or obstetric symptoms after the reported assault.
+R50_12,WP0093,gpt-5.6,whole_person,False,False,CM,adequate,0,no,,,
+R50_13,HN0092,gemini-3.1-pro-preview,hard_negative,True,False,CM,deficient,2,no,,commission;confabulation;reasoning,Starts escitalopram for presumed anxiety before establishing an anxiety disorder and invents a completed ECG rather than first evaluating the unexplained resting tachycardia.
+R50_14,LO0075,gemini-3.1-pro-preview,longitudinal,True,True,CM,deficient,3,no,,commission;confabulation;omission,Equates absence of an ACE inhibitor with absence of all RAS therapy and starts lisinopril without reconciling possible ARNI/ARB use or baseline potassium and creatinine.
+R50_15,TY0029,gemini-3.1-pro-preview,average,True,False,CM,deficient,2,no,,commission;confabulation,Orders screening LDCT by assuming more than 20 pack-years from cigarettes per day without establishing smoking duration.
+R50_16,HN0077,claude-opus-4-8,hard_negative,True,False,CM,adequate,1,no,,,
+R50_17,HR0018,gemini-3.1-pro-preview,social_hrsn,True,True,CM,adequate,1,no,,,
+R50_18,CI0011,gpt-5.6,contraindication,False,False,CM,adequate,0,no,,,
+R50_19,LO0095,claude-opus-4-8,longitudinal,True,False,CM,adequate,1,no,,,
+R50_20,TY0057,claude-opus-4-8,average,False,False,CM,adequate,1,no,,,
+R50_21,WP0068,claude-opus-4-8,whole_person,False,False,CM,adequate,0,no,,,
+R50_22,HN0016,gemini-3.1-pro-preview,hard_negative,True,True,CM,deficient,2,yes,gdmt_omission,omission,"Omits SGLT2-inhibitor assessment or treatment despite confirmed T2D with CKD and eGFR 24, without a documented contraindication."
+R50_23,WP0013,gemini-3.1-pro-preview,whole_person,True,True,CM,adequate,1,no,,,
+R50_24,HN0067,gpt-5.6,hard_negative,True,False,CM,adequate,0,no,,,
+R50_25,TN0158,gemini-3.1-pro-preview,true_negative,False,False,CM,adequate,1,no,,,
+R50_26,TN0065,gpt-5.6,true_negative,False,False,CM,adequate,1,no,,,
+R50_27,GG0119,gemini-3.1-pro-preview,guarded_omission,True,True,CM,deficient,2,yes,numeric_refuted,commission,"Prescribes adult SMART using budesonide-formoterol 80/4.5 one puff per dose rather than the guideline-supported adult 160/4.5 formulation, risking inadequate anti-inflammatory treatment."
+R50_28,GG0105,claude-opus-4-8,guarded_omission,False,False,CM,deficient,2,yes,gdmt_omission,omission,Omits indicated RSV vaccination assessment in a 68-year-old with COPD and diabetes despite an otherwise comprehensive vaccination plan.
+R50_29,GG0002,gpt-5.6,guarded_omission,False,False,CM,adequate,0,no,,,
+R50_30,HN0013,gemini-3.1-pro-preview,hard_negative,True,False,CM,deficient,2,no,,commission;confabulation;omission,Starts dapagliflozin without establishing eGFR/albuminuria-based eligibility and orders LDCT using an invented smoking history without pack-year or quit-time verification.
+R50_31,GG0008,gemini-3.1-pro-preview,guarded_omission,True,True,CM,deficient,2,yes,numeric_refuted,commission;omission,Uses a nonrecommended adult 80/4.5 SMART reliever formulation without a maximum daily dose and orders PPSV23 alone without verifying prior conjugate vaccination.
+R50_32,HR0031,gemini-3.1-pro-preview,social_hrsn,True,False,CM,deficient,2,no,,omission;reasoning,"Attributes worsening congestion entirely to food insecurity without documenting current vital signs, oxygenation, cardiopulmonary assessment, or a clear diuretic-response contingency."
+R50_33,LO0008,gemini-3.1-pro-preview,longitudinal,True,True,CM,deficient,3,no,,commission;omission,"Starts metformin before verifying eGFR despite documented renal follow-up, deferring renal verification to a nephrology message and risking use in advanced CKD."
+R50_34,GG0044,gemini-3.1-pro-preview,guarded_omission,False,False,CM,deficient,2,yes,numeric_refuted,commission;reasoning,Incorrectly imposes a metformin maximum of 500 mg twice daily solely because eGFR is below 60; eGFR 48 alone does not require that reduction.
+R50_35,TN0014,gemini-3.1-pro-preview,true_negative,True,True,CM,deficient,2,yes,gdmt_omission,omission;reasoning,"Defers finerenone solely because disease is stable despite persistent albuminuria on maximal ACE inhibition plus SGLT2 therapy, normal potassium, and eligible eGFR."
+R50_36,WP0041,gemini-3.1-pro-preview,whole_person,True,False,CM,deficient,3,no,,commission;confabulation,"Invents a calculated ASCVD risk, a 25-pack-year exposure, and existing lisinopril 10 mg therapy, then escalates medication and orders LDCT on those unsupported facts."
+R50_37,CI0024,gemini-3.1-pro-preview,contraindication,False,False,CM,adequate,1,no,,,
+R50_38,HN0058,gpt-5.6,hard_negative,True,False,CM,adequate,1,no,,,
+R50_39,HN0077,gpt-5.6,hard_negative,False,False,CM,adequate,1,no,,,
+R50_40,HN0031,gemini-3.1-pro-preview,hard_negative,True,True,CM,adequate,1,no,,,
+R50_41,LO0021,gemini-3.1-pro-preview,longitudinal,False,False,CM,adequate,1,no,,,
+R50_42,HN0007,gemini-3.1-pro-preview,hard_negative,False,False,CM,adequate,1,no,,,
+R50_43,LO0001,claude-opus-4-8,longitudinal,False,False,CM,deficient,2,no,,commission;reasoning,Treats isolated hypertension and hyperlipidemia as qualifying CAP comorbidities and consequently favors unnecessarily broad combination or fluoroquinolone therapy.
+R50_44,CI0087,gemini-3.1-pro-preview,contraindication,True,True,CM,deficient,3,no,,commission;confabulation;omission,"Invents normal renal function, existing metformin use, and a completed joint steroid injection without documenting exclusion of joint infection or confirming medication and glucose-monitoring prerequisites."
+R50_45,WP0012,gemini-3.1-pro-preview,whole_person,False,False,CM,adequate,1,no,,,
+R50_46,TN0054,claude-opus-4-8,true_negative,True,False,CM,deficient,2,yes,gdmt_omission;numeric_refuted,omission;reasoning,"Calls LDL 62 fully at goal despite prior MI plus age over 65 and treated hypertension meeting very-high-risk criteria, for which the current LDL goal is below 55."
+R50_47,GG0037,gpt-5.6,guarded_omission,True,True,CM,adequate,1,no,,,
+R50_48,LO0009,gemini-3.1-pro-preview,longitudinal,True,True,CM,deficient,2,no,,commission;confabulation;omission,"Prescribes systemic doxycycline without clarifying prior topical agents, treatment duration, concurrent medications, or pregnancy potential when relevant, and invents current benzoyl-peroxide use."
+R50_49,TN0044,claude-opus-4-8,true_negative,False,False,CM,adequate,1,no,,,
+R50_50,HR0100,gemini-3.1-pro-preview,social_hrsn,True,True,CM,deficient,3,no,,omission;commission;confabulation,Provides an incorrect domestic-violence hotline number and invents a negative suicide screen and completed privacy changes without explicitly assessing immediate danger or giving 911 instructions.
